@@ -1030,3 +1030,303 @@ body {
     color: white;
     z-index: 10000000000000000;
 }
+
+/* =============================================
+   RESPONSIVE DESIGN — Tablet (481px – 768px)
+   ============================================= */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    #wrapper {
+        background-size: 50px 50px;
+    }
+
+    .flag__birthday .flag__left {
+        transform: rotate(-10deg) translate(-80px, 10px);
+    }
+    .flag__birthday .flag__right {
+        transform: rotate(10deg) translate(80px, 30px) scaleX(-1);
+    }
+    .flag__birthday img {
+        width: 220px;
+    }
+
+    .content {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding-top: 2.5rem;
+    }
+
+    .content .left,
+    .content .right {
+        width: 100%;
+        align-items: center;
+    }
+
+    .title {
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    .title .hat {
+        right: -60px;
+        top: -280px !important;
+    }
+    @keyframes topHat {
+        20%, 30% { top: -20px; }
+        35%, 100% { top: -20px; transform: rotate(0deg); }
+    }
+
+    .content .right .image {
+        width: 280px;
+        height: 280px;
+    }
+
+    .cricle {
+        top: 10px;
+        right: -30px;
+    }
+
+    .right .balloon_one {
+        top: -50px;
+        left: -60px;
+    }
+    .right .balloon_two {
+        top: 50px;
+        right: -55px;
+    }
+    .right .balloon_one img,
+    .right .balloon_two img {
+        width: 80px !important;
+    }
+
+    .decorate_star.star1 { left: 180px; top: 60px; }
+    .decorate_star.star2 { right: 200px; top: 30px; }
+    .decorate_star.star3 { left: 380px; top: 240px; }
+    .decorate_star.star4 { left: 25px; bottom: 50px; }
+    .decorate_star.star5 { left: 310px; bottom: 110px; }
+
+    .decorate_flower--one  { left: 30px; top: 220px; }
+    .decorate_flower--two  { left: 340px; top: 210px; }
+    .decorate_flower--three { right: 150px; top: 130px; }
+
+    .smiley__icon { left: 370px; bottom: 160px; }
+
+    .date__of__birth {
+        transform: translateY(-80px);
+    }
+    @keyframes dateOfBirth {
+        20%, 40% { width: 0; height: 0; transform: translateY(0); opacity: 1; visibility: visible; }
+        45%       { transform: translateY(0); opacity: 1; visibility: visible; width: 260px; height: 0; }
+        50%, 100% { transform: translateY(0); opacity: 1; visibility: visible; width: 260px; height: 50px; }
+    }
+
+    .box__letter .letter__border {
+        width: 80vw;
+        height: 380px;
+    }
+
+    /* BoxMail card on tablet */
+    .boxMail .boxMail-container {
+        width: 90vw;
+        height: 420px;
+    }
+}
+
+/* =============================================
+   RESPONSIVE DESIGN — Laptop (769px – 1024px)
+   ============================================= */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .flag__birthday img {
+        width: 280px;
+    }
+    .flag__birthday .flag__left {
+        transform: rotate(-10deg) translate(-30px, 20px);
+    }
+    .flag__birthday .flag__right {
+        transform: rotate(10deg) translate(30px, 30px) scaleX(-1);
+    }
+
+    .content {
+        padding-top: 2.5rem;
+    }
+
+    .content .left {
+        width: 45%;
+    }
+    .content .right {
+        width: 55%;
+    }
+
+    .title {
+        font-size: 2.4rem;
+    }
+
+    .content .right .image {
+        width: 320px;
+        height: 320px;
+    }
+
+    .cricle {
+        top: 15px;
+        right: 30px;
+    }
+
+    .right .balloon_one {
+        top: -60px;
+        left: -60px;
+    }
+    .right .balloon_two {
+        top: 60px;
+        right: -60px;
+    }
+    .right .balloon_one img,
+    .right .balloon_two img {
+        width: 90px !important;
+    }
+
+    .decorate_star.star1 { left: 200px; top: 70px; }
+    .decorate_star.star2 { right: 270px; top: 32px; }
+    .decorate_star.star3 { left: 480px; top: 270px; }
+    .decorate_star.star4 { left: 30px; bottom: 55px; }
+    .decorate_star.star5 { left: 390px; bottom: 130px; }
+
+    .decorate_flower--one  { left: 40px; top: 240px; }
+    .decorate_flower--two  { left: 420px; top: 220px; }
+    .decorate_flower--three { right: 185px; top: 140px; }
+
+    .smiley__icon { left: 470px; bottom: 170px; }
+
+    .box__letter .letter__border {
+        width: 65vw;
+        height: 420px;
+    }
+
+    /* BoxMail card on laptop */
+    .boxMail .boxMail-container {
+        width: 680px;
+        height: 460px;
+    }
+}
+
+/* =============================================
+   RESPONSIVE DESIGN — Small Mobile (≤ 480px)
+   ============================================= */
+@media screen and (max-width: 480px) {
+    #wrapper {
+        background-size: 40px 40px;
+    }
+
+    .flag__birthday img {
+        width: 160px;
+    }
+    .flag__birthday .flag__left {
+        transform: rotate(-10deg) translate(-140px, 0px);
+    }
+    .flag__birthday .flag__right {
+        transform: rotate(10deg) translate(-120px, 30px) scaleX(-1);
+    }
+
+    .content {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding-top: 1.5rem;
+    }
+    .content .left,
+    .content .right {
+        width: 100%;
+        align-items: center;
+    }
+
+    .title {
+        font-size: 1.3rem;
+        letter-spacing: 6px;
+    }
+
+    .title .hat {
+        right: -80px;
+        top: -45px !important;
+    }
+
+    .content .right .image {
+        width: 170px;
+        height: 170px;
+    }
+
+    .name span {
+        font-size: 0.9rem;
+    }
+
+    .cricle {
+        top: 8px;
+        right: -46px;
+    }
+
+    .right .balloon_one {
+        top: 5px;
+        left: -65px;
+    }
+    .right .balloon_one img {
+        width: 65px !important;
+    }
+    .right .balloon_two {
+        top: 55px;
+        right: -60px;
+    }
+    .right .balloon_two img {
+        width: 65px !important;
+    }
+
+    .decorate_star.star1 { left: 100px; top: 60px; }
+    .decorate_star.star2 { right: 120px; top: 28px; }
+    .decorate_star.star3 { left: 200px; top: 250px; }
+    .decorate_star.star4 { left: 20px; bottom: 45px; }
+    .decorate_star.star5 { left: 160px; bottom: 100px; }
+
+    .decorate_flower--one  { left: 20px; top: 200px; }
+    .decorate_flower--two  { left: 170px; top: 200px; }
+    .decorate_flower--three { right: 80px; top: 120px; }
+
+    .smiley__icon { left: 190px; bottom: 140px; }
+
+    #btn__letter {
+        width: 190px;
+        font-size: 0.9rem;
+        padding: 5px 3px;
+    }
+
+    .box__letter .letter__border {
+        width: 95vw;
+        height: 300px;
+    }
+
+    .letter__border .letter .title__letter {
+        font-size: 1.2rem;
+    }
+
+    .content__letter .right .text__letter {
+        font-size: 0.75rem;
+        margin-top: -10px;
+    }
+
+    /* BoxMail card on small mobile */
+    .boxMail .boxMail-container {
+        width: 95vw;
+        height: 380px;
+    }
+    .boxMail .boxMail-container .card1 h3 {
+        font-size: 28px;
+        letter-spacing: 3px;
+    }
+    .boxMail .boxMail-container .card2 h3 {
+        font-size: 18px;
+    }
+    .boxMail .boxMail-container .card2 h2 {
+        font-size: 16px;
+    }
+
+    /* Enter overlay text on small phones */
+    #enterOverlay h1 {
+        font-size: 1.8rem;
+    }
+}
