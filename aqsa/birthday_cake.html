@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  background:radial-gradient(ellipse at 50% 30%,#1c0a35 0%,#070010 100%);
+  overflow:hidden; font-family:'Dancing Script',cursive;
+}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;background:#fff;opacity:0;animation:tw var(--d) var(--dl) ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:var(--op);transform:scale(1.2)}}
+
+.scene{position:relative;z-index:10}
+canvas#cake{display:block}
+#flames-canvas{position:absolute;top:0;left:0;pointer-events:none}
+
+.hb{
+  position:relative;z-index:10;text-align:center;margin-top:14px;
+  font-size:clamp(17px,3vmin,26px);opacity:0;
+  background:linear-gradient(90deg,#ff80d5,#ffe066,#80ffee,#ff80d5);
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 3s linear infinite;letter-spacing:.12em;
+  transition:opacity .8s ease;
+}
+@keyframes shimmer{to{background-position:220% center}}
+
+#ui{
+  position:relative;z-index:50;display:flex;flex-direction:column;
+  align-items:center;gap:10px;margin-top:14px;opacity:0;transition:opacity .6s;
+}
+#blow-btn{
+  background:linear-gradient(135deg,#ff4da6,#ff8c00);color:#fff;border:none;
+  padding:10px 32px;border-radius:50px;font-family:'Dancing Script',sans-serif;
+  font-size:clamp(13px,2vmin,17px);font-weight:700;cursor:pointer;
+  box-shadow:0 4px 22px rgba(255,80,160,.45);transition:transform .18s,box-shadow .18s;
+}
+#blow-btn:hover{transform:scale(1.06);box-shadow:0 6px 30px rgba(255,80,160,.65)}
+#blow-hint{font-size:clamp(12px,1.9vmin,16px);color:rgba(255,210,235,.9);display:none;animation:ph 1.3s ease-in-out infinite alternate}
+@keyframes ph{from{opacity:.45}to{opacity:1}}
+#bar-wrap{width:160px;height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;display:none}
+#bar{height:100%;width:0%;background:linear-gradient(90deg,#ff4da6,#ff8c00);border-radius:99px;transition:width .07s}
+#badge{font-size:clamp(12px,2vmin,17px);color:rgba(255,215,240,.92);min-height:22px;text-align:center;transition:opacity .4s}
+
+#confetti{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden}
+.cp{position:absolute;top:-2%;opacity:0;animation:fall linear forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0deg) scaleX(1)}50%{transform:translateY(48vh) rotate(190deg) scaleX(-1)}100%{opacity:0;transform:translateY(104vh) rotate(390deg) scaleX(1)}}
+/* Card Animation Styles */
+.boxMail {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2000; transition: 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0; pointer-events: none;
+}
+.boxMail.active {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1; pointer-events: auto;
+}
+.boxMail-container {
+    position: relative; width: 350px; height: 500px;
+    transition: 1s; transform-style: preserve-3d;
+}
+/* This makes the card open when hovered */
+.boxMail-container:hover {
+    transform: rotateY(-180deg);
+}
+.card1, .card2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    border-radius: 20px;
+    padding: 25px;
+    background: #fff;
+    color: #333;
+}
+.card2 {
+    transform: rotateY(180deg);
+    overflow-y: auto;
+}
+#close-card{
+    position:absolute;
+    top:30px;
+    right:30px;
+    font-size:35px;
+    cursor:pointer;
+    color:white;
+    z-index:2100;
+}
+.boxMail{
+    perspective: 1200px;
+} 
+.card2-content h2{
+    font-size:16px;
+    line-height:1.6;
+    font-weight:normal;
+}
+
+#btn__letter{
+    display:none;
+    opacity:0;
+    transition:opacity 0.8s;
+}
+#btn__letter{
+    position: relative;
+    margin-top: 30px;
+    background-color: var(--color-text-pink);
+    outline: none;
+    padding: 5px 15px;
+    font-size: 1rem;
+    border-radius: 50px;
+    border: 3px solid var(--color-black);
+    font-family: "Sriracha", cursive;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transform: scale(1);
+    transition: all .5s ease-in-out;
+}
+#btn__letter:active{
+    transform: scale(0.7);
+}
+#btn__letter i{
+    margin-left: 5px;
+}
+#btn__letter:hover{
+    border-color: var(--color-heart);
+    background-color: var(--color-heart);
+    color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+#btn__letter:hover i{
+    animation: rotateHeart 1s infinite linear;
+}
+
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="scene" id="scene">
+  <canvas id="cake"></canvas>
+  <canvas id="flames-canvas"></canvas>
+</div>
+<div class="hb" id="hbText">🎂 Happy Birthday Haritha 🎂</div>
+<div id="ui">
+  <button id="blow-btn">🎤 Try Mic — or click each candle!</button>
+  <div id="blow-hint">💨 Blow into your mic…</div>
+  <div id="bar-wrap"><div id="bar"></div></div>
+  <div id="badge">🕯️ 4 candles burning — blow them out!</div>
+  <div class="btn">
+        <button id="btn__letter">
+            Click Here 
+            <i class="fa-regular fa-envelope"></i>
+        </button>
+    </div>
+</div>
+<div id="confetti"></div>
+
+
+<script>
+// ── Stars ──────────────────────────────────────────────
+const starsEl = document.getElementById('stars');
+for(let i=0;i<70;i++){
+  const s=document.createElement('div'); s.className='star';
+  const sz=.25+Math.random()*.7;
+  s.style.cssText=`width:${sz}vmin;height:${sz}vmin;top:${Math.random()*72}%;left:${Math.random()*100}%;--d:${2+Math.random()*3}s;--dl:${Math.random()*4}s;--op:${.35+Math.random()*.65}`;
+  starsEl.appendChild(s);
+}
+
+const SIZE = Math.min(window.innerWidth * .78, 400);
+const cakeCanvas  = document.getElementById('cake');
+const flameCanvas = document.getElementById('flames-canvas');
+cakeCanvas.width  = flameCanvas.width  = SIZE;
+cakeCanvas.height = flameCanvas.height = SIZE * 1.05;
+const W = cakeCanvas.width, H = cakeCanvas.height;
+const ck = cakeCanvas.getContext('2d');
+const fc = flameCanvas.getContext('2d');
+
+const CX       = W / 2;
+const CAKE_L   = W * .08;
+const CAKE_R   = W * .92;
+const CAKE_W   = CAKE_R - CAKE_L;
+const CAKE_TOP = H * .54;
+const CAKE_BOT = H * .90;
+const CAKE_H   = CAKE_BOT - CAKE_TOP;
+const RX       = CAKE_W / 2;
+const RY       = H * .055;
+
+const CDEFS = [
+  { tx:.26, ch:.28, c1:'#fbd068', c2:'#f5a020' },
+  { tx:.38, ch:.36, c1:'#f8a8c8', c2:'#f06090' },
+  { tx:.62, ch:.36, c1:'#fbd068', c2:'#f5a020' },
+  { tx:.74, ch:.28, c1:'#f8a8c8', c2:'#f06090' },
+];
+const candleTips = [];
+
+const phases = {
+  plate:0, body:0, frosting:0, balls:0, stars:0, candles:0, flames:0,
+};
+
+const TIMELINE = [
+  ['plate',    200,  500],
+  ['body',     600,  700],
+  ['frosting', 1200, 600],
+  ['balls',    1700, 500],
+  ['stars',    2100, 400],
+  ['candles',  2400, 900],
+  ['flames',   3300, 1400],
+];
+
+const FLAME_TIMES = [3300, 3650, 4000, 4350];
+
+let buildStart = null;
+let buildDone  = false;
+
+function easeOut(t){ return 1 - Math.pow(1-t, 3); }
+function easeSpring(t){ return 1 + Math.sin(t * Math.PI) * .3 * Math.pow(1-t, 2); }
+function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+
+function drawAll(now) {
+  if (!buildStart) buildStart = now;
+  const elapsed = now - buildStart;
+  TIMELINE.forEach(([phase, start, dur]) => {
+    phases[phase] = clamp01((elapsed - start) / dur);
+  });
+  if (elapsed > 4700 && !buildDone) {
+    buildDone = true;
+    document.getElementById('hbText').style.opacity = '1';
+    document.getElementById('ui').style.opacity = '1';
+  }
+  ck.clearRect(0, 0, W, H);
+  fc.clearRect(0, 0, W, H);
+  drawPlate(phases.plate);
+  drawBody(phases.body);
+  drawFrosting(phases.frosting);
+  drawBalls(phases.balls);
+  drawStars(phases.stars);
+  drawCandles(phases.candles);
+  drawFlames(elapsed);
+  updateAllSmoke();
+  requestAnimationFrame(drawAll);
+}
+
+function drawPlate(p) {
+  if (p <= 0) return;
+  const e = easeOut(p);
+  const y = CAKE_BOT + RY + (1-e) * H * .3;
+  ck.save();
+  ck.globalAlpha = e;
+  const pg = ck.createRadialGradient(CX, y, 0, CX, y, RX * 1.1);
+  pg.addColorStop(0, '#f0e0ff');
+  pg.addColorStop(.6,'#d8a8ff');
+  pg.addColorStop(1, '#b870f0');
+  ck.beginPath();
+  ck.ellipse(CX, y, RX * 1.1, RY * 1.4, 0, 0, Math.PI*2);
+  ck.fillStyle = pg;
+  ck.shadowColor='rgba(180,100,255,.4)'; ck.shadowBlur=20;
+  ck.fill();
+  ck.beginPath();
+  ck.ellipse(CX - RX*.2, y - RY*.3, RX*.5, RY*.5, -.2, 0, Math.PI*2);
+  ck.fillStyle='rgba(255,255,255,.25)';
+  ck.shadowBlur=0;
+  ck.fill();
+  ck.restore();
+}
+
+function drawBody(p) {
+  if (p <= 0) return;
+  const e = easeOut(p);
+  const top = CAKE_BOT - (CAKE_BOT - CAKE_TOP) * e;
+  ck.save();
+  ck.globalAlpha = Math.min(1, p * 2);
+  const bg = ck.createLinearGradient(CAKE_L, 0, CAKE_R, 0);
+  bg.addColorStop(0,   '#d44070');
+  bg.addColorStop(.15, '#f06090');
+  bg.addColorStop(.5,  '#f4789c');
+  bg.addColorStop(.85, '#e0507a');
+  bg.addColorStop(1,   '#c03060');
+  ck.shadowColor='rgba(0,0,0,.45)'; ck.shadowBlur=28; ck.shadowOffsetY=12;
+  ck.beginPath();
+  ck.moveTo(CAKE_L, top);
+  ck.lineTo(CAKE_L, CAKE_BOT);
+  ck.ellipse(CX, CAKE_BOT, RX, RY, 0, Math.PI, 0, true);
+  ck.lineTo(CAKE_R, top);
+  ck.closePath();
+  ck.fillStyle = bg;
+  ck.fill();
+  ck.restore();
+  ck.save();
+  const beg = ck.createRadialGradient(CX, CAKE_BOT, 0, CX, CAKE_BOT, RX);
+  beg.addColorStop(0, '#f07098'); beg.addColorStop(.7,'#d44070'); beg.addColorStop(1,'#b02858');
+  ck.beginPath();
+  ck.ellipse(CX, CAKE_BOT, RX, RY, 0, 0, Math.PI*2);
+  ck.fillStyle = beg; ck.globalAlpha = Math.min(1, p*2);
+  ck.shadowColor='rgba(0,0,0,.3)'; ck.shadowBlur=10; ck.shadowOffsetY=5;
+  ck.fill();
+  ck.restore();
+  if (e < .3) return;
+  const te = clamp01((e - .3) / .7);
+  const teg = ck.createRadialGradient(CX-RX*.15, CAKE_TOP-RY*.3, 0, CX, CAKE_TOP, RX);
+  teg.addColorStop(0,'#fbc8da'); teg.addColorStop(.45,'#f4789c'); teg.addColorStop(1,'#d44070');
+  ck.save(); ck.globalAlpha = te;
+  ck.beginPath(); ck.ellipse(CX, CAKE_TOP, RX, RY, 0, 0, Math.PI*2);
+  ck.fillStyle = teg; ck.fill();
+  ck.beginPath(); ck.ellipse(CX, CAKE_TOP, RX, RY, 0, 0, Math.PI*2);
+  ck.fillStyle = 'rgba(255,248,252,.88)'; ck.fill();
+  ck.beginPath(); ck.ellipse(CX, CAKE_TOP, RX*.82, RY*.72, 0, 0, Math.PI*2);
+  ck.fillStyle = teg; ck.fill();
+  ck.beginPath(); ck.ellipse(CX-RX*.18, CAKE_TOP-RY*.2, RX*.38, RY*.36, -.2, 0, Math.PI*2);
+  ck.fillStyle='rgba(255,255,255,.28)'; ck.fill();
+  ck.restore();
+}
+
+const DRIP_DATA = [
+  { x: CAKE_L + CAKE_W*.06,  maxH: CAKE_H*.22, delay:.00 },
+  { x: CAKE_L + CAKE_W*.17,  maxH: CAKE_H*.30, delay:.08 },
+  { x: CAKE_L + CAKE_W*.29,  maxH: CAKE_H*.20, delay:.15 },
+  { x: CAKE_L + CAKE_W*.41,  maxH: CAKE_H*.28, delay:.22 },
+  { x: CAKE_L + CAKE_W*.53,  maxH: CAKE_H*.23, delay:.28 },
+  { x: CAKE_L + CAKE_W*.65,  maxH: CAKE_H*.31, delay:.18 },
+  { x: CAKE_L + CAKE_W*.77,  maxH: CAKE_H*.19, delay:.10 },
+  { x: CAKE_L + CAKE_W*.89,  maxH: CAKE_H*.25, delay:.05 },
+];
+const DW = CAKE_W * .055;
+
+function drawFrosting(p) {
+  if (p <= 0) return;
+  DRIP_DATA.forEach(d => {
+    const lp = clamp01((p - d.delay) / (1 - d.delay));
+    if (lp <= 0) return;
+    const h = d.maxH * easeOut(lp);
+    ck.beginPath();
+    ck.moveTo(d.x - DW/2, CAKE_TOP);
+    ck.bezierCurveTo(d.x - DW/2, CAKE_TOP + h*.6, d.x + DW/2, CAKE_TOP + h*.6, d.x, CAKE_TOP + h);
+    ck.bezierCurveTo(d.x - DW/2, CAKE_TOP + h*.6, d.x - DW*.8, CAKE_TOP + h*.3, d.x - DW/2, CAKE_TOP);
+    ck.fillStyle = 'rgba(255,248,252,.93)';
+    ck.fill();
+  });
+}
+
+const BALL_COUNT = 9;
+function drawBalls(p) {
+  if (p <= 0) return;
+  const BR = W * .034;
+  for (let i = 0; i < BALL_COUNT; i++) {
+    const bp = clamp01((p - (i / BALL_COUNT) * .6) / .4);
+    if (bp <= 0) continue;
+    const scale = easeSpring(bp);
+    const t   = (i + .5) / BALL_COUNT;
+    const bx  = CAKE_L + CAKE_W * t;
+    const arc = Math.sqrt(Math.max(0, 1 - Math.pow((bx - CX)/RX, 2))) * RY * .4;
+    const by  = CAKE_BOT + RY*.15 - arc;
+    ck.save();
+    ck.translate(bx, by);
+    ck.scale(scale, scale);
+    const bg = ck.createRadialGradient(-BR*.3, -BR*.3, 1, 0, 0, BR);
+    bg.addColorStop(0,'#ffc0d8'); bg.addColorStop(.5,'#f985b0'); bg.addColorStop(1,'#e05085');
+    ck.beginPath(); ck.arc(0, 0, BR, 0, Math.PI*2);
+    ck.fillStyle = bg; ck.fill();
+    ck.beginPath(); ck.arc(-BR*.28, -BR*.28, BR*.28, 0, Math.PI*2);
+    ck.fillStyle='rgba(255,255,255,.42)'; ck.fill();
+    ck.restore();
+  }
+}
+
+const STAR_DEFS = [
+  { x: CAKE_L + CAKE_W*.2,  y: CAKE_TOP + CAKE_H*.48, delay:0   },
+  { x: CX,                   y: CAKE_TOP + CAKE_H*.56, delay:.25 },
+  { x: CAKE_L + CAKE_W*.8,  y: CAKE_TOP + CAKE_H*.48, delay:.15 },
+];
+function drawStars(p) {
+  if (p <= 0) return;
+  STAR_DEFS.forEach(s => {
+    const sp = clamp01((p - s.delay) / (1 - s.delay + .01));
+    if (sp <= 0) return;
+    const sc = easeSpring(sp);
+    drawStarShape(ck, s.x, s.y, W*.042 * sc, '#ffe040', '#f59000');
+  });
+}
+function drawStarShape(ctx, x, y, r, fill, stroke) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.beginPath();
+  for(let i=0;i<10;i++){
+    const a=(i*Math.PI)/5-Math.PI/2;
+    const rd=i%2===0?r:r*.42;
+    ctx[i===0?'moveTo':'lineTo'](Math.cos(a)*rd,Math.sin(a)*rd);
+  }
+  ctx.closePath();
+  const g=ctx.createRadialGradient(0,-r*.3,0,0,0,r);
+  g.addColorStop(0,'#fff5aa'); g.addColorStop(1,fill);
+  ctx.fillStyle=g; ctx.strokeStyle=stroke; ctx.lineWidth=r*.18;
+  ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-r*.15,-r*.25,r*.2,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,.4)'; ctx.fill();
+  ctx.restore();
+}
+
+function drawCandles(p) {
+  if (p <= 0) return;
+  candleTips.length = 0;
+  CDEFS.forEach((d, i) => {
+    const delay = i * .18;
+    const cp = clamp01((p - delay) / (1 - delay + .01));
+    if (cp <= 0) { candleTips.push(null); return; }
+    const e   = easeOut(cp);
+    const cx2 = CAKE_L + CAKE_W * d.tx;
+    const fullH = H * d.ch;
+    const ch  = fullH * e;
+    const topY = CAKE_TOP - ch;
+    const cw  = W * .045;
+    const bg = ck.createLinearGradient(cx2-cw/2, 0, cx2+cw/2, 0);
+    bg.addColorStop(0, d.c1);
+    bg.addColorStop(.35,'rgba(255,255,255,.25)');
+    bg.addColorStop(.5, d.c1);
+    bg.addColorStop(1,  d.c2);
+    ck.save();
+    ck.shadowColor='rgba(0,0,0,.25)'; ck.shadowBlur=6; ck.shadowOffsetX=2;
+    ck.beginPath();
+    const topR = cp > .85 ? cw*.45 : 2;
+    ck.roundRect(cx2-cw/2, topY, cw, ch, [topR, topR, 3, 3]);
+    ck.fillStyle=bg; ck.fill();
+    ck.restore();
+    const sp = ch / 5;
+    for(let s=0;s<5;s++){
+      const sy = topY + s*sp;
+      ck.save();
+      ck.beginPath(); ck.rect(cx2-cw/2, topY, cw, ch); ck.clip();
+      ck.beginPath();
+      ck.moveTo(cx2-cw, sy);
+      ck.lineTo(cx2+cw*.5, sy+sp*.45);
+      ck.lineTo(cx2+cw, sy+sp*.35);
+      ck.lineTo(cx2-cw*.4, sy+sp*.1);
+      ck.closePath();
+      ck.fillStyle='rgba(255,255,255,.2)'; ck.fill();
+      ck.restore();
+    }
+    if (cp > .7) {
+      const te = clamp01((cp-.7)/.3);
+      const capG = ck.createRadialGradient(cx2-cw*.15, topY-1, 0, cx2, topY, cw/2);
+      capG.addColorStop(0,'rgba(255,255,255,.6)'); capG.addColorStop(1,d.c1);
+      ck.save(); ck.globalAlpha=te;
+      ck.beginPath(); ck.ellipse(cx2, topY, cw/2, cw*.22, 0, 0, Math.PI*2);
+      ck.fillStyle=capG; ck.fill();
+      ck.beginPath(); ck.moveTo(cx2, topY); ck.lineTo(cx2+1, topY-cw*.55);
+      ck.strokeStyle='#3a1a06'; ck.lineWidth=1.8; ck.lineCap='round'; ck.stroke();
+      ck.restore();
+    }
+    candleTips.push({ x: cx2, y: CAKE_TOP - fullH - cw*.5 });
+  });
+}
+
+let flameTick = 0;
+const blownSet = new Set();
+
+function drawFlames(elapsed) {
+  flameTick += .08;
+  candleTips.forEach((tip, i) => {
+    if (!tip) return;
+    if (blownSet.has(i)) return;
+    const igniteStart = FLAME_TIMES[i];
+    const igniteDur   = 300;
+    const fp = clamp01((elapsed - igniteStart) / igniteDur);
+    if (fp <= 0) return;
+    const igniteScale = easeOut(fp);
+    const { x, y } = tip;
+    const t = flameTick + i * 1.3;
+    const wobbleX = Math.sin(t*3.1) * W*.008;
+    const wobbleS = (.88 + Math.sin(t*4.7)*.12) * igniteScale;
+    const flameH  = W * .072 * igniteScale;
+    const flameW  = W * .028;
+    const fx = x + wobbleX;
+    const glowR = Math.max(1, flameH * .9);
+    const glow = fc.createRadialGradient(fx, y, 0, fx, y, glowR);
+    glow.addColorStop(0,'rgba(255,170,30,.28)');
+    glow.addColorStop(.6,'rgba(255,100,0,.10)');
+    glow.addColorStop(1,'rgba(255,60,0,0)');
+    fc.beginPath(); fc.ellipse(fx, y, glowR*.7, glowR, 0, 0, Math.PI*2);
+    fc.fillStyle=glow; fc.fill();
+    if (flameH < 1) return;
+    fc.save(); fc.translate(fx, y); fc.scale(wobbleS, igniteScale);
+    const og = fc.createRadialGradient(0,0,0,0,-flameH*.3,flameH);
+    og.addColorStop(0,'#fff5aa'); og.addColorStop(.25,'#ffcc00');
+    og.addColorStop(.6,'#ff6600'); og.addColorStop(1,'rgba(200,30,0,0)');
+    fc.beginPath();
+    fc.moveTo(0,0);
+    fc.bezierCurveTo(flameW,-flameH*.25, flameW*.7,-flameH*.75, 0,-flameH);
+    fc.bezierCurveTo(-flameW*.7,-flameH*.75, -flameW,-flameH*.25, 0,0);
+    fc.fillStyle=og; fc.fill();
+    const ig = fc.createRadialGradient(0,-flameH*.25,0,0,-flameH*.3,flameH*.45);
+    ig.addColorStop(0,'rgba(255,255,220,1)'); ig.addColorStop(.4,'rgba(255,220,80,.8)');
+    ig.addColorStop(1,'rgba(255,120,0,0)');
+    fc.beginPath();
+    fc.moveTo(0,-2);
+    fc.bezierCurveTo(flameW*.45,-flameH*.2, flameW*.3,-flameH*.65, 0,-flameH*.78);
+    fc.bezierCurveTo(-flameW*.3,-flameH*.65, -flameW*.45,-flameH*.2, 0,-2);
+    fc.fillStyle=ig; fc.fill();
+    fc.restore();
+  });
+}
+
+const candleSmokes = {};
+function initSmoke(i) {
+  const tip = candleTips[i];
+  if (!tip) return;
+  candleSmokes[i] = { age:0, ox:tip.x, oy:tip.y };
+}
+function updateAllSmoke() {
+  Object.keys(candleSmokes).forEach(idx => {
+    const s = candleSmokes[idx];
+    s.age += 1;
+    if (s.age > 90) { delete candleSmokes[idx]; return; }
+    const progress = s.age / 90;
+    const alpha    = (1 - progress) * .7;
+    const rise     = s.age * 1.1;
+    const driftLeft = s.age * .55;
+    const wave     = Math.sin(s.age * .18) * 6;
+    const xt = s.ox - driftLeft + wave;
+    const yt = s.oy - rise;
+    fc.save();
+    fc.strokeStyle=`rgba(215,215,228,${alpha})`;
+    fc.lineWidth=3.5*(1-progress*.6);
+    fc.lineCap='round'; fc.lineJoin='round';
+    fc.shadowColor=`rgba(200,200,220,${alpha*.4})`; fc.shadowBlur=4;
+    fc.beginPath();
+    fc.moveTo(s.ox, s.oy);
+    fc.bezierCurveTo(s.ox+wave*.5, s.oy-rise*.3, xt-wave, yt+rise*.3, xt, yt);
+    fc.stroke();
+    fc.restore();
+  });
+}
+
+requestAnimationFrame(drawAll);
+
+// ── Blow / mic logic ───────────────────────────────────
+const TOTAL = 4;
+let blown=0, listening=false, blowFrames=0;
+let audioCtx, analyser, dataArr;
+
+const blowBtn  = document.getElementById('blow-btn');
+const blowHint = document.getElementById('blow-hint');
+const barWrap  = document.getElementById('bar-wrap');
+const micBar   = document.getElementById('bar');
+const badge    = document.getElementById('badge');
+
+blowBtn.addEventListener('click', async () => {
+  enableClickFallback();
+  try {
+    blowBtn.textContent='🎤 Listening… or click candles!';
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize=256;
+    dataArr  = new Uint8Array(analyser.frequencyBinCount);
+    audioCtx.createMediaStreamSource(stream).connect(analyser);
+    blowBtn.style.display='none';
+    blowHint.style.display='block';
+    barWrap.style.display='block';
+    listening=true;
+    detect();
+  } catch(e) {
+    blowBtn.textContent='👆 Click each candle to blow it out!';
+  }
+});
+
+function enableClickFallback() {
+  const sc = document.getElementById('scene');
+  sc.style.cursor='pointer';
+  sc.addEventListener('click', e => {
+    const rect=sc.getBoundingClientRect();
+    const mx=(e.clientX-rect.left)*(W/rect.width);
+    const my=(e.clientY-rect.top)*(H/rect.height);
+    let closest=-1, minD=W*.09;
+    candleTips.forEach((tip,i)=>{
+      if(!tip||blownSet.has(i)) return;
+      const d=Math.sqrt((mx-tip.x)**2+(my-tip.y)**2);
+      if(d<minD){minD=d;closest=i;}
+    });
+    if(closest>=0) blowCandle(closest);
+  });
+}
+
+function detect() {
+  if(!listening) return;
+  analyser.getByteTimeDomainData(dataArr);
+  let sum=0;
+  for(const v of dataArr){const d=v/128-1;sum+=d*d;}
+  const rms=Math.sqrt(sum/dataArr.length)*255;
+  micBar.style.width=Math.min(rms*3.2,100)+'%';
+  if(rms>28){blowFrames++;if(blowFrames>3){blowNext();blowFrames=0;}}
+  else blowFrames=Math.max(0,blowFrames-1);
+  requestAnimationFrame(detect);
+}
+
+function blowNext(){
+  if(blown>=TOTAL) return;
+  blowCandle(blown); blown++;
+}
+
+function blowCandle(i) {
+  if(blownSet.has(i)) return;
+  blownSet.add(i);
+  initSmoke(i);
+  const remaining=TOTAL-blownSet.size;
+  if(remaining>0){
+    badge.textContent=`🕯️ ${remaining} candle${remaining>1?'s':''} left — keep blowing!`;
+  } else {
+    listening=false;
+    blowHint.style.display='none';
+    barWrap.style.display='none';
+    badge.style.opacity='0';
+    setTimeout(()=>{
+      badge.textContent='🎉 All out! Close your eyes and make a wish! ✨';
+      badge.style.opacity='1';
+      launchConfetti();
+      const btn = document.getElementById("btn__letter");
+      btn.style.display = "flex";
+      setTimeout(()=>{ btn.style.opacity = "1"; }, 100);
+    },600);
+  }
+}
+
+// ── Confetti ───────────────────────────────────────────
+const COLS=['#ff80d5','#ffe080','#80ffee','#ff6b6b','#b0f0ff','#e080ff','#ffd180','#80ffb0','#fff','#ffb3e6'];
+function launchConfetti(){
+  const c=document.getElementById('confetti');
+  for(let i=0;i<160;i++) spawn(c,Math.random()*100);
+  setTimeout(()=>{for(let i=0;i<90;i++) spawn(c,10+Math.random()*80);},750);
+}
+function spawn(c,left){
+  const p=document.createElement('div'); p.className='cp';
+  const col=COLS[Math.floor(Math.random()*COLS.length)];
+  const sz=4+Math.random()*8, dur=2.5+Math.random()*2.5, del=Math.random()*2;
+  const br=Math.random()<.4?'50%':'2px';
+  p.style.cssText=`left:${left}%;background:${col};width:${sz}px;height:${sz}px;border-radius:${br};animation-duration:${dur}s;animation-delay:${del}s;`;
+  c.appendChild(p);
+  p.addEventListener('animationend',()=>p.remove());
+}
+
+// ── Card / Letter ──────────────────────────────────────
+const boxMail   = document.querySelector(".boxMail");
+const closeBtn  = document.getElementById("close-card");
+const btnLetter = document.getElementById("btn__letter");
+const cardContainer = document.querySelector(".boxMail-container");
+const textElement   = document.querySelector(".card2-content h2");
+
+let message = `Happy birthday 🥳🎂🥳 Teddy,
+I hope this special day brings you lots of happiness, smiles, and good memories.
+May this year be filled with success, peace, and all the things that make you truly happy.
+Stay the amazing person you are and keep smiling the way you always do.
+
+- Shiva`;
+
+let typing;
+let index = 0;
+
+// ✅ Open card and auto-start typing on button click
+btnLetter.addEventListener("click", function () {
+    boxMail.classList.add("active");
+    setTimeout(() => {
+        startTyping();
+    }, 800);
+});
+
+closeBtn.addEventListener("click", function () {
+    boxMail.classList.remove("active");
+    resetTyping();
+});
+
+function startTyping() {
+    clearInterval(typing);
+    textElement.textContent = "";
+    index = 0;
+    typing = setInterval(() => {
+        if (index < message.length) {
+            textElement.textContent += message[index];
+            index++;
+        } else {
+            clearInterval(typing);
+        }
+    }, 40);
+}
+
+function resetTyping() {
+    clearInterval(typing);
+    textElement.textContent = "";
+    index = 0;
+}
+
+// ✅ Auto play music on page load
+// ✅ Fixed music autoplay
+const music = document.getElementById("bg-music");
+music.volume = 0.5;
+
+if (sessionStorage.getItem('autoplay') === '1') {
+    // User came from main page — play immediately
+    music.play().catch(() => {
+        document.addEventListener("click", () => music.play(), { once: true });
+    });
+} else {
+    // Opened directly — wait for first click
+    document.addEventListener("click", () => music.play(), { once: true });
+}
+</script>
+
+<div class="boxMail">
+            <i class="fa-solid fa-xmark" id="close-card"></i>
+            <div class="boxMail-container">
+                <div class="card1">
+                    <div class="userImg">
+                        <img src="images/unnamed.png" alt="">
+                    </div>
+                    <h4 class="username">To: Haritha <span class="underline"></span></h4>
+
+                    <h3>Happy Birthday</h3>
+                    <div class="imageCute">
+                        <img src="cute1.png" alt="">
+                    </div>
+                </div>
+                <div class="card2">
+                    <div class="card2-content">
+                        <h3>To You!</h3>
+                        <h2>Happy birthday 🥳🎂🥳 Teddy, 
+                            I hope this special day brings you lots of happiness, smiles, and good memories. 
+                            May this year be filled with success, peace, and all the things that make you truly happy.
+                            Stay the amazing person you are and keep smiling the way you always do.
+
+                                    - Shiva
+                        </h2>
+
+                        <div class="imageCute2">
+                            <img src="cute2.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <audio id="bg-music" loop>
+        <source src="Chinni Gundelo - BGM.mp3" type="audio/mpeg">
+    </audio>
+</body>
+</html>
